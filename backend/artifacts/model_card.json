@@ -1,0 +1,40 @@
+{
+ "version": "mlp16-ens3-c8-v1",
+ "activo": "BTCUSDT",
+ "frecuencia": "1d",
+ "fuente_datos": "MEXC (API pública, velas diarias UTC)",
+ "arquitectura": "MLP 20→16→16→1, ReLU, dropout 0.1 solo en entrenamiento; ensamble: promedio de 3 semillas (42, 7, 2026)",
+ "checkpoints_origen": [
+  "C8-MLP-n16-s42.pt",
+  "C8-MLP-n16-s7.pt",
+  "C8-MLP-n16-s2026.pt"
+ ],
+ "escalador": "escalador.json (media y desviación de lag_0 ajustadas solo con TR); se aplica a los 20 rezagos y se invierte en la salida",
+ "contrato_variables": {
+  "entrada": "lag_0..lag_19 (rendimientos diarios simples, lag_0 = último cerrado)",
+  "salida": "rendimiento estimado del siguiente día, escala original",
+  "indicadores_para_el_agente": [
+   "dist_sma20",
+   "vol20"
+  ]
+ },
+ "umbral_aprobado": 0.002,
+ "regla_senal": "comprar si pronóstico > umbral; en otro caso efectivo (seleccionado con VA en el Avance 3)",
+ "particiones": {
+  "TR": [
+   "2019-04-11",
+   "2024-07-30"
+  ],
+  "VA": [
+   "2024-07-31",
+   "2025-09-19"
+  ]
+ },
+ "entrenamiento": "PyTorch en Google Colab, GPU NVIDIA Tesla T4; evidencia en docs/evidencia_t4/",
+ "inferencia": "NumPy (sin dependencia de PyTorch); pesos exportados con scripts/exportar_pesos.py; equivalencia verificada contra el RMSE de VA registrado en el Avance 2",
+ "archivos_sha256": {
+  "mlp_n16_s7.npz": "3322f9103d33601bd1dfc423de489e0d909263d7577e3631ec3608098631be8a",
+  "mlp_n16_s42.npz": "cc94591733005344b2648996d17606e870a7c7e510fd21672e8075f8cec83f97",
+  "mlp_n16_s2026.npz": "136db81756e08299d2fc07235b117e6a4a51beb777e2887e4f8a8cf0b69a32f0"
+ }
+}

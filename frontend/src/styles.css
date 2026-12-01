@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --bg: #f6f6f3; --fg: #1d1d1b; --card: #fff; --borde: #d9d9d2; --acento: #2a78d6; --mal: #c0392b; --ok: #1e8a4c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161614; --fg: #ecebe6; --card: #21211e; --borde: #3a3a35; --acento: #6aa9ff; --mal: #ff7b6b; --ok: #4cc58a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 28px 0 8px; } h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; opacity: .7; }
+.nota, small { opacity: .75; font-size: 13px; } .etiqueta { font-size: 12px; background: var(--acento); color: #fff; padding: 2px 8px; border-radius: 10px; vertical-align: middle; }
+.login { max-width: 420px; margin-top: 15vh; display: flex; flex-direction: column; gap: 12px; }
+input[type=password] { padding: 10px; border: 1px solid var(--borde); border-radius: 6px; background: var(--card); color: var(--fg); }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--acento); color: #fff; cursor: pointer; font-weight: 600; } button:disabled { opacity: .4; cursor: not-allowed; }
+button.sec { background: transparent; color: var(--fg); border: 1px solid var(--borde); } button.peligro { background: var(--mal); }
+.control { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+.estado { padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 13px; background: var(--borde); } .e-ACTIVO { background: var(--ok); color: #fff; } .e-ERROR { background: var(--mal); color: #fff; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.tarjetas > div { background: var(--card); border: 1px solid var(--borde); border-radius: 8px; padding: 12px; } .tarjetas p { margin: 0 0 2px; font-size: 18px; font-weight: 600; word-break: break-word; }
+.alerta, .error { color: var(--mal); } .curva { width: 100%; height: 160px; color: var(--acento); background: var(--card); border: 1px solid var(--borde); border-radius: 8px; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--card); } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borde); white-space: nowrap; } td:last-child, td:nth-last-child(2) { white-space: normal; }
+.eventos { list-style: none; padding: 0; margin: 0; font-size: 13px; } .eventos li { padding: 5px 8px; border-left: 3px solid var(--borde); margin-bottom: 4px; background: var(--card); } .n-error { border-color: var(--mal) !important; } .n-warn { border-color: #d49a1a !important; }

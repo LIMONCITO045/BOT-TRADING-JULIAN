@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/repo/agente-trading-ia/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 38 items
+
+tests/test_api_y_gateway.py::test_api_rechaza_sin_clave_o_con_clave_incorrecta PASSED [  2%]
+tests/test_api_y_gateway.py::test_api_estado_y_control PASSED            [  5%]
+tests/test_api_y_gateway.py::test_el_backend_no_arranca_sin_clave PASSED [  7%]
+tests/test_api_y_gateway.py::test_gateway_exige_clave_y_modelo_permitido PASSED [ 10%]
+tests/test_api_y_gateway.py::test_gateway_reporta_ollama_detenido_y_no_arranca_sin_clave PASSED [ 13%]
+tests/test_modelo_y_variables.py::test_modelo_reproduce_rmse_de_va_del_avance_2 PASSED [ 15%]
+tests/test_modelo_y_variables.py::test_forma_incorrecta_informa_esperada_y_recibida PASSED [ 18%]
+tests/test_modelo_y_variables.py::test_rezagos_no_finitos PASSED         [ 21%]
+tests/test_modelo_y_variables.py::test_modelo_alterado_no_se_carga PASSED [ 23%]
+tests/test_modelo_y_variables.py::test_variables_solo_usan_historia_hasta_t PASSED [ 26%]
+tests/test_modelo_y_variables.py::test_validaciones_de_datos[vacio-vac\xedo] PASSED [ 28%]
+tests/test_modelo_y_variables.py::test_validaciones_de_datos[duplicada-duplicada] PASSED [ 31%]
+tests/test_modelo_y_variables.py::test_validaciones_de_datos[invalido-no positivos] PASSED [ 34%]
+tests/test_modelo_y_variables.py::test_validaciones_de_datos[corta-insuficiente] PASSED [ 36%]
+tests/test_modelo_y_variables.py::test_validaciones_de_datos[hueco-huecos] PASSED [ 39%]
+tests/test_modelo_y_variables.py::test_csv_feed_usa_milisegundos_utc PASSED [ 42%]
+tests/test_nueve_errores_del_agente.py::test_1_api_sin_respuesta_reintenta_y_pausa PASSED [ 44%]
+tests/test_nueve_errores_del_agente.py::test_1b_limite_de_solicitudes_429 PASSED [ 47%]
+tests/test_nueve_errores_del_agente.py::test_2_dato_atrasado PASSED      [ 50%]
+tests/test_nueve_errores_del_agente.py::test_3_ollama_detenido PASSED    [ 52%]
+tests/test_nueve_errores_del_agente.py::test_4_json_invalido_se_rechaza_tras_reintentos_limitados PASSED [ 55%]
+tests/test_nueve_errores_del_agente.py::test_4b_simbolo_accion_o_campos_no_permitidos[cuerpo0] PASSED [ 57%]
+tests/test_nueve_errores_del_agente.py::test_4b_simbolo_accion_o_campos_no_permitidos[cuerpo1] PASSED [ 60%]
+tests/test_nueve_errores_del_agente.py::test_4b_simbolo_accion_o_campos_no_permitidos[cuerpo2] PASSED [ 63%]
+tests/test_nueve_errores_del_agente.py::test_5_clave_incorrecta_no_reintenta PASSED [ 65%]
+tests/test_nueve_errores_del_agente.py::test_6_saldo_insuficiente PASSED [ 68%]
+tests/test_nueve_errores_del_agente.py::test_7_evento_duplicado_no_opera_dos_veces PASSED [ 71%]
+tests/test_nueve_errores_del_agente.py::test_8_reinicio_recupera_estado_sin_duplicar PASSED [ 73%]
+tests/test_nueve_errores_del_agente.py::test_9_detener_bloquea_ordenes_y_no_liquida_por_defecto PASSED [ 76%]
+tests/test_nueve_errores_del_agente.py::test_9b_detener_con_liquidacion_explicita PASSED [ 78%]
+tests/test_riesgo_paper_y_seguridad.py::test_riesgo_bloquea_venta_en_corto_y_recompra PASSED [ 81%]
+tests/test_riesgo_paper_y_seguridad.py::test_riesgo_perdida_diaria_y_estado PASSED [ 84%]
+tests/test_riesgo_paper_y_seguridad.py::test_paper_respeta_exposicion_precision_y_costos PASSED [ 86%]
+tests/test_riesgo_paper_y_seguridad.py::test_paper_saldo_y_tamano_minimo PASSED [ 89%]
+tests/test_riesgo_paper_y_seguridad.py::test_limite_de_perdida_diaria_en_el_agente PASSED [ 92%]
+tests/test_riesgo_paper_y_seguridad.py::test_las_ordenes_reales_estan_bloqueadas PASSED [ 94%]
+tests/test_riesgo_paper_y_seguridad.py::test_vela_abierta_no_se_usa_como_definitiva PASSED [ 97%]
+tests/test_riesgo_paper_y_seguridad.py::test_injection_en_justificacion_es_solo_texto PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 38 passed, 1 warning in 0.88s =========================
