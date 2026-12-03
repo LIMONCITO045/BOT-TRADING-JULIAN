@@ -1,5 +1,36 @@
 # Agente IA de trading (modo Paper)
 
+![Modo](https://img.shields.io/badge/modo-Paper%20(sin%20órdenes%20reales)-orange)
+![Activo](https://img.shields.io/badge/activo-BTCUSDT%201d-F7931A?logo=bitcoin&logoColor=white)
+![Pruebas](https://img.shields.io/badge/pruebas-38%20pasan-brightgreen?logo=pytest&logoColor=white)
+
+**Backend:**
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?logo=gunicorn&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white)
+![HTTPX](https://img.shields.io/badge/HTTPX-1F5A96)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+
+**Modelo y datos:**
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-entrenamiento-EE4C2C?logo=pytorch&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
+![Tesla T4](https://img.shields.io/badge/NVIDIA-Tesla%20T4-76B900?logo=nvidia&logoColor=white)
+![MEXC](https://img.shields.io/badge/MEXC-API%20pública%20(klines)-1972F5)
+
+**LLM local:**
+![Ollama](https://img.shields.io/badge/Ollama-local-000000?logo=ollama&logoColor=white)
+![Llama 3.2](https://img.shields.io/badge/Llama%203.2-3B-0467DF?logo=meta&logoColor=white)
+
+**Frontend:**
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-5FA04E?logo=nodedotjs&logoColor=white)
+
 Proyecto final de Deep Learning para Finanzas. Autor: Julián Pérez Ortega.
 
 El agente observa velas diarias cerradas de BTCUSDT (API pública de MEXC), calcula las variables con la misma definición del entrenamiento, consulta el MLP aprobado en la práctica, pide una propuesta a un LLM local (Ollama), la pasa por controles de riesgo deterministas y la ejecuta solo en un simulador Paper. No existe ninguna ruta de órdenes reales.
@@ -118,3 +149,6 @@ Corridas con servicios reales (MEXC, Ollama `llama3.2:3b` local, gateway autenti
 ## Modelo
 
 MLP 20→16→16→1, ensamble de 3 semillas, entrenado en Google Colab con Tesla T4 (evidencia en `docs/evidencia_t4`). Regla de señal: comprar si el pronóstico supera 0.002; en otro caso, efectivo (umbral elegido con VA en el Avance 3). La inferencia usa NumPy; `scripts/exportar_pesos.py` convierte los checkpoints `.pt`, y la equivalencia se verificó contra el RMSE de VA del Avance 2.
+
+
+![alt text](image.png)
