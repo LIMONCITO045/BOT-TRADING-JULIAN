@@ -166,14 +166,15 @@ class Agente:
 
     def _decidir_y_ejecutar(self, f, pred, senal, accion, motivo_llm, lat, s, equity, dia, inicio, edad_h):
         ot, close = f["open_time"], f["close"]
-        r = risk.evaluar(accion, s["estado"], s["qty"], equity, inicio, edad_h, self.limites())
+        r = risk.evaluar(accion, s["estado"], s["qty"], equity, inicio, edad_h, self.limites(), self.cfg.allow_add_to_position)
         intento, accion_final = accion, r.accion
         fill, estado_dec, motivo_riesgo, nuevo_estado = None, "ejecutada" if r.permitida else "rechazada", r.motivo, s["estado"]
         if r.permitida and accion in ("comprar", "vender"):
             try:
                 if accion == "comprar":
                     lim = self.limites()
-                    fill = paper.comprar(s["cash"], s["qty"], close, equity, self.cfg.fee, self.cfg.slippage_bps, lim.max_exposure, self.cfg.qty_precision, self.cfg.min_notional)
+                    fill = paper.comprar(s["cash"], s["qty"], close, equity, self.cfg.fee, self.cfg.slippage_bps, lim.max_exposure, self.cfg.qty_precision, self.cfg.min_notional,
+                                          self.cfg.order_fraction, self.cfg.allow_add_to_position)
                 else:
                     fill = paper.vender(s["qty"], close, self.cfg.fee, self.cfg.slippage_bps)
             except (InsufficientFunds, OrderRejected) as exc:
@@ -191,7 +192,7 @@ class Agente:
                     t.ejecutar("INSERT INTO orders(run_id,open_time,lado,qty,precio,monto,comision,deslizamiento,estado,motivo) VALUES(?,?,?,?,?,?,?,?,?,?)",
                                (self.run_id, ot, "compra", fill.qty, fill.precio, fill.monto, fill.comision, fill.deslizamiento, "ejecutada", "propuesta aprobada"))
                     cash -= fill.monto + fill.comision
-                    qty, costo = fill.qty, fill.monto + fill.comision
+                    qty, costo = qty + fill.qty, costo + fill.monto + fill.comision
                     t.ejecutar("UPDATE state SET comisiones=comisiones+?, deslizamiento=deslizamiento+? WHERE run_id=?", (fill.comision, fill.deslizamiento, self.run_id))
                 elif fill and fill.lado == "venta":
                     self._aplicar_venta(t, s, fill, ot, "propuesta aprobada")

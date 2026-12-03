@@ -19,15 +19,18 @@ def _piso(x: float, decimales: int) -> float:
     return math.floor(x * f + 1e-9) / f
 
 
-def comprar(cash: float, qty_actual: float, close: float, equity: float, fee: float, slip_bps: float, max_exposure: float, qty_precision: int, min_notional: float) -> Relleno:
+def comprar(cash: float, qty_actual: float, close: float, equity: float, fee: float, slip_bps: float, max_exposure: float, qty_precision: int, min_notional: float,
+            fraccion: float = 1.0, aumentar: bool = False) -> Relleno:
     if close <= 0:
         raise OrderRejected("Precio no positivo; orden rechazada.")
-    if qty_actual > 0:
+    if qty_actual > 0 and not aumentar:
         raise OrderRejected("Ya existe una posición; no se aumenta la exposición.")
     px = close * (1 + slip_bps / 10_000)
-    objetivo = max_exposure * equity
+    objetivo = min(fraccion * equity, max_exposure * equity - qty_actual * px)
     if cash <= 0:
         raise InsufficientFunds("Saldo insuficiente: no hay efectivo disponible para comprar.")
+    if qty_actual > 0 and objetivo < min_notional:
+        raise OrderRejected(f"Exposición máxima alcanzada ({max_exposure:.0%} del patrimonio); no se aumenta la posición.")
     monto = min(objetivo, cash)
     qty = _piso(monto / (px * (1 + fee)), qty_precision)
     if qty * px < min_notional:

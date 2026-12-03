@@ -15,7 +15,7 @@ class ResultadoRiesgo:
     motivo: str
 
 
-def evaluar(accion: str, estado: str, qty: float, equity: float, equity_inicio_dia: float, edad_h: float, lim: Limites) -> ResultadoRiesgo:
+def evaluar(accion: str, estado: str, qty: float, equity: float, equity_inicio_dia: float, edad_h: float, lim: Limites, aumentar: bool = False) -> ResultadoRiesgo:
     if estado != "ACTIVO":
         return ResultadoRiesgo(False, "mantener", f"agente en estado {estado}: no se aceptan nuevas órdenes")
     if edad_h > lim.max_data_age_hours:
@@ -26,6 +26,6 @@ def evaluar(accion: str, estado: str, qty: float, equity: float, equity_inicio_d
         return ResultadoRiesgo(True, "mantener", "sin orden")
     if accion == "vender" and qty <= 0:
         return ResultadoRiesgo(False, "mantener", "no hay posición que vender (sin ventas en corto)")
-    if accion == "comprar" and qty > 0:
+    if accion == "comprar" and qty > 0 and not aumentar:
         return ResultadoRiesgo(False, "mantener", "ya hay una posición abierta; no se recompra ni se aumenta la exposición")
     return ResultadoRiesgo(True, accion, "aprobada")

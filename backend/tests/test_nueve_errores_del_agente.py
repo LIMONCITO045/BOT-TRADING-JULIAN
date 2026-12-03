@@ -155,3 +155,15 @@ def test_9b_detener_con_liquidacion_explicita(mk_agente, db, csv_feed):
     a.procesar(v, ahora_de(v))
     a.detener(liquidar=True)
     assert a.estado()["qty"] == 0 and n(db, "trades") == 1 and "liquidada" in a.estado()["motivo"]
+
+
+def test_agente_aumenta_posicion_por_tramos(mk_agente, db, csv_feed):
+    a = mk_agente("llm", llm_con(llm_respuesta("comprar")), order_fraction=0.3, allow_add_to_position=True)
+    a.iniciar()
+    for i in range(4):
+        v = velas_hasta(csv_feed, IDX + i)
+        a.procesar(v, ahora_de(v))
+    s = a.estado()
+    assert n(db, "orders") == 4 and s["qty"] > 0 and s["qty"] * float(v.close.iloc[-1]) <= 0.9 * s["equity"] + 1e-6
+    montos = [o["monto"] for o in db.filas("SELECT monto FROM orders WHERE run_id='t' AND estado='ejecutada' ORDER BY id")]
+    assert montos[0] == pytest.approx(0.3 * 50_000, rel=1e-3) and montos[-1] < montos[0]

@@ -2,7 +2,7 @@
 
 ![Modo](https://img.shields.io/badge/modo-Paper%20(sin%20órdenes%20reales)-orange)
 ![Activo](https://img.shields.io/badge/activo-BTCUSDT%201d-F7931A?logo=bitcoin&logoColor=white)
-![Pruebas](https://img.shields.io/badge/pruebas-38%20pasan-brightgreen?logo=pytest&logoColor=white)
+![Pruebas](https://img.shields.io/badge/pruebas-40%20pasan-brightgreen?logo=pytest&logoColor=white)
 
 **Backend:**
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -106,9 +106,21 @@ La salida de referencia está en `docs/evidencia_pruebas.txt`. Las pruebas usan 
 - Ejecución al cierre de la vela decidida más el deslizamiento (en cripto el cierre de t coincide con la apertura de t+1).
 - Exposición máxima 90% del patrimonio, pérdida diaria máxima 5%, antigüedad máxima del dato 30 h. Se guardan en configuración (`PUT /api/config/riesgo`, protegido); el LLM no puede modificarlos.
 - Al alcanzar la pérdida diaria se bloquean compras ese día; vender sigue permitido porque reduce riesgo.
+- Por defecto no se recompra con una posición abierta. Con `ALLOW_ADD_TO_POSITION=true` se puede aumentar la posición por tramos de `ORDER_FRACTION` del patrimonio, sin superar nunca la exposición máxima.
 - Detener bloquea nuevas órdenes y conserva la posición; liquidar es explícito (casilla en la UI o `STOP_LIQUIDATES=true`).
 - Tras reiniciar el backend, el estado se recupera de SQLite y el agente queda en PAUSADO hasta que el usuario lo reanude.
 - Con error de MEXC, del LLM o dato atrasado: reintentos limitados con espera creciente; si fallan, el agente pasa a ERROR y no decide hasta que el usuario lo reanude.
+
+## Modo intradía (5 minutos)
+
+Las variables de entorno permiten que el agente decida en cada vela cerrada de 5 minutos en lugar de una vez al día, y que compre por tramos mientras haya efectivo y margen de exposición. Use otra base de datos para no mezclarlo con el run diario. En PowerShell, desde `backend`:
+
+```powershell
+$env:INTERVAL='5m'; $env:POLL_SECONDS='300'; $env:MAX_DATA_AGE_HOURS='0.25'; $env:ALLOW_ADD_TO_POSITION='true'; $env:ORDER_FRACTION='0.10'; $env:DB_PATH='agente_5m.db'
+python -m uvicorn app.main:crear_app --factory --host 127.0.0.1 --port 8000
+```
+
+Advertencia: el MLP se entrenó con rendimientos diarios. Con velas de 5 minutos las variables quedan fuera del dominio de entrenamiento, así que el pronóstico no tiene validez estadística. Este modo sirve para demostrar el ciclo del agente, no para evaluar la estrategia. La evidencia y el informe corresponden al modo diario.
 
 ## Replay y comparación
 

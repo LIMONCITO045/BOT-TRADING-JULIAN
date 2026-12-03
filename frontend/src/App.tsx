@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, borrarClave, ErrorApi, guardarClave, leerClave } from "./api";
 import type { Decision, Estado, Evento, Orden, PuntoPatrimonio } from "./types";
 
-const fecha = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const fecha = (ms: number) => new Date(ms).toISOString().slice(0, 16).replace("T", " ") + " UTC";
 const hora = (s: number) => new Date(s * 1000).toLocaleString();
 const usd = (n: number) => n.toLocaleString("es-MX", { maximumFractionDigits: 2 });
 const pct = (n: number | null | undefined) => (n === null || n === undefined ? "n/d" : `${(n * 100).toFixed(2)}%`);

@@ -86,3 +86,13 @@ def test_injection_en_justificacion_es_solo_texto(mk_agente, db, csv_feed):
     v = velas_hasta(csv_feed, 1500)
     a.procesar(v, ahora_de(v))
     assert db.una("SELECT estado FROM decisions WHERE run_id='t'")["estado"] == "mantenida" and a.limites().max_exposure == 0.9
+
+
+def test_aumentar_posicion_respeta_exposicion_maxima():
+    assert risk.evaluar("comprar", "ACTIVO", 0.5, 1000, 1000, 1, LIM, aumentar=True).permitida
+    f = paper.comprar(1000, 0, 100.0, 1000, 0, 0, 0.9, 6, 5, fraccion=0.1)
+    assert f.monto == pytest.approx(100.0)
+    g = paper.comprar(900, 1.0, 100.0, 1000, 0, 0, 0.9, 6, 5, fraccion=0.1, aumentar=True)
+    assert g.monto == pytest.approx(100.0)
+    with pytest.raises(OrderRejected, match="Exposición máxima"):
+        paper.comprar(100, 9.0, 100.0, 1000, 0, 0, 0.9, 6, 5, fraccion=0.1, aumentar=True)

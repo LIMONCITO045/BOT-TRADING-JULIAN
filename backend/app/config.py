@@ -48,6 +48,8 @@ class Settings:
     min_notional: float = 5.0
     poll_seconds: float = 300.0
     stop_liquidates: bool = False
+    order_fraction: float = 1.0
+    allow_add_to_position: bool = False
     allowed_origins: tuple = ("http://localhost:5173", "http://127.0.0.1:5173")
     enable_real_orders: bool = False
 
@@ -80,6 +82,8 @@ def cargar_settings() -> Settings:
         min_notional=_f("MIN_NOTIONAL", 5),
         poll_seconds=_f("POLL_SECONDS", 300),
         stop_liquidates=os.environ.get("STOP_LIQUIDATES", "false").lower() == "true",
+        order_fraction=_f("ORDER_FRACTION", 1.0),
+        allow_add_to_position=os.environ.get("ALLOW_ADD_TO_POSITION", "false").lower() == "true",
         allowed_origins=tuple(o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()),
         enable_real_orders=os.environ.get("ENABLE_REAL_ORDERS", "false").lower() == "true",
     )
@@ -94,5 +98,7 @@ def validar(s: Settings) -> None:
         raise ValueError(f"MAX_EXPOSURE debe estar en (0, 1]; se recibió {s.max_exposure}.")
     if not 0 < s.max_daily_loss < 1:
         raise ValueError(f"MAX_DAILY_LOSS debe estar en (0, 1); se recibió {s.max_daily_loss}.")
+    if not 0 < s.order_fraction <= 1:
+        raise ValueError(f"ORDER_FRACTION debe estar en (0, 1]; se recibió {s.order_fraction}.")
     if s.initial_capital <= 0 or s.fee < 0 or s.slippage_bps < 0 or s.max_data_age_hours <= 0:
         raise ValueError("INITIAL_CAPITAL y MAX_DATA_AGE_HOURS deben ser positivos; FEE_RATE y SLIPPAGE_BPS no pueden ser negativos.")
