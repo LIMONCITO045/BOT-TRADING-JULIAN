@@ -1,0 +1,2 @@
+id,run_id,open_time,ts,close,pronostico,senal_modelo,dist_sma20,vol20,accion_llm,motivo_llm,accion_final,estado,motivo_riesgo,latencia_ms
+1,live,1796169600000,1796264151.59276,58934.37,0.0009352440377764855,efectivo,-0.04388974242850863,0.022721262930640872,comprar,"El pronóstico de rendimiento siguiente día es positivo (0.000935) y el umbral del modelo de senal es de 0.002, lo que indica una oportunidad de compra.",comprar,ejecutada,aprobada,1884.8652000015136

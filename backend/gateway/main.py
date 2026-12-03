@@ -4,6 +4,8 @@ import os
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Request
 
+from app.config import RAIZ, _cargar_env
+
 CAMPOS = {"model", "messages", "stream", "format", "options", "tools"}
 
 
@@ -47,4 +49,5 @@ def crear_gateway(clave: str | None = None, ollama_url: str | None = None, model
 
 
 def app():
+    _cargar_env(RAIZ / ".env")
     return crear_gateway()

@@ -167,7 +167,7 @@ class Agente:
     def _decidir_y_ejecutar(self, f, pred, senal, accion, motivo_llm, lat, s, equity, dia, inicio, edad_h):
         ot, close = f["open_time"], f["close"]
         r = risk.evaluar(accion, s["estado"], s["qty"], equity, inicio, edad_h, self.limites())
-        intento = accion
+        intento, accion_final = accion, r.accion
         fill, estado_dec, motivo_riesgo, nuevo_estado = None, "ejecutada" if r.permitida else "rechazada", r.motivo, s["estado"]
         if r.permitida and accion in ("comprar", "vender"):
             try:
@@ -177,7 +177,7 @@ class Agente:
                 else:
                     fill = paper.vender(s["qty"], close, self.cfg.fee, self.cfg.slippage_bps)
             except (InsufficientFunds, OrderRejected) as exc:
-                estado_dec, motivo_riesgo, accion = "rechazada", str(exc), "mantener"
+                estado_dec, motivo_riesgo, accion_final = "rechazada", str(exc), "mantener"
                 self.db.evento(self.run_id, "warn", "saldo_insuficiente" if isinstance(exc, InsufficientFunds) else "orden_rechazada", exc)
         elif r.permitida:
             estado_dec = "mantenida"
@@ -185,7 +185,7 @@ class Agente:
             with self.db.transaccion() as t:
                 t.ejecutar("INSERT INTO decisions(run_id,open_time,ts,close,pronostico,senal_modelo,dist_sma20,vol20,accion_llm,motivo_llm,accion_final,estado,motivo_riesgo,latencia_ms) "
                            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (self.run_id, ot, self.reloj(), close, pred, senal, f["dist_sma20"], f["vol20"],
-                           accion if self.estrategia == "llm" else None, motivo_llm, r.accion if fill is None else accion, estado_dec, motivo_riesgo, lat))
+                           intento if self.estrategia == "llm" else None, motivo_llm, accion_final, estado_dec, motivo_riesgo, lat))
                 cash, qty, costo = s["cash"], s["qty"], s["costo_entrada"]
                 if fill and fill.lado == "compra":
                     t.ejecutar("INSERT INTO orders(run_id,open_time,lado,qty,precio,monto,comision,deslizamiento,estado,motivo) VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -209,7 +209,7 @@ class Agente:
             return {"duplicada": True, "vela": _fecha(ot)}
         if estado_dec == "rechazada" and motivo_riesgo.startswith("pérdida diaria"):
             self.db.evento(self.run_id, "warn", "limite_riesgo", motivo_riesgo)
-        return {"vela": _fecha(ot), "pronostico": pred, "accion_propuesta": accion, "estado": estado_dec, "motivo": motivo_riesgo, "patrimonio": eq}
+        return {"vela": _fecha(ot), "pronostico": pred, "accion_propuesta": intento, "estado": estado_dec, "motivo": motivo_riesgo, "patrimonio": eq}
 
     # bucle en segundo plano
     def arrancar_hilo(self):

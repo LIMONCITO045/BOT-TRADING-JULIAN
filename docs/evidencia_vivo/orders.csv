@@ -1,0 +1,2 @@
+id,run_id,open_time,lado,qty,precio,monto,comision,deslizamiento,estado,motivo
+1,live,1796169600000,compra,0.763179,58963.837185,44999.96229901112,0.0,22.488736781110468,ejecutada,propuesta aprobada

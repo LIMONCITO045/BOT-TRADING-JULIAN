@@ -83,7 +83,7 @@ La salida de referencia está en `docs/evidencia_pruebas.txt`. Las pruebas usan 
 
 ```bash
 cd backend
-python -m scripts.replay --desde 2026-11-10 --hasta 2026-11-29 --fuente mexc --con-llm
+python -m scripts.replay --desde 2026-11-10 --hasta 2026-12-02 --fuente mexc --con-llm
 ```
 
 Compara, con el mismo periodo y costos, el modelo sin LLM, el agente con LLM y comprar y mantener (rendimiento neto, drawdown, win rate, operaciones, latencia, acciones rechazadas) y escribe CSV/JSON en `docs/`. Los resultados de replay se identifican como `replay` y no se mezclan con la corrida en vivo.
@@ -103,6 +103,17 @@ Compara, con el mismo periodo y costos, el modelo sin LLM, el agente con LLM y c
 | Botón de detención | `test_9_*`, `test_9b_*` |
 
 Para la demostración con servicios reales, provoque cada caso (apague Ollama, use una clave errónea, desconecte la red) y capture la UI y la tabla `events` de SQLite.
+
+## Evidencia
+
+Corridas con servicios reales (MEXC, Ollama `llama3.2:3b` local, gateway autenticado) del 2026-12-03 UTC:
+
+- [Informe de comparación y límites](docs/informe.md)
+- [Replay 2026-11-10 a 2026-12-02: nota](docs/replay_nota.md), [CSV](docs/comparacion_2026-11-10_2026-12-02.csv), [JSON](docs/comparacion_2026-11-10_2026-12-02.json)
+- [Corrida en vivo (run `live`)](docs/evidencia_vivo/): [decisions](docs/evidencia_vivo/decisions.csv), [orders](docs/evidencia_vivo/orders.csv), [equity](docs/evidencia_vivo/equity.csv), [events](docs/evidencia_vivo/events.csv)
+- [Los nueve errores con servicios reales](docs/evidencia_errores.md)
+- [Ollama: versión, hardware y latencia](docs/evidencia_ollama.md)
+- [Salida de las pruebas automatizadas](docs/evidencia_pruebas.txt) y [entrenamiento en Tesla T4](docs/evidencia_t4)
 
 ## Modelo
 

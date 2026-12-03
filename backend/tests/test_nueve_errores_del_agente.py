@@ -105,6 +105,7 @@ def test_6_saldo_insuficiente(mk_agente, db, csv_feed):
     a.procesar(v, ahora_de(v))
     d = db.una("SELECT * FROM decisions WHERE run_id='t'")
     assert d["estado"] == "rechazada" and "insuficiente" in d["motivo_riesgo"] and a.estado()["qty"] == 0
+    assert d["accion_llm"] == "comprar" and d["accion_final"] == "mantener"
     assert db.una("SELECT estado FROM orders WHERE run_id='t'")["estado"] == "rechazada" and "saldo_insuficiente" in codigos(db)
 
 

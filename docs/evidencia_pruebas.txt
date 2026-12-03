@@ -1,10 +1,9 @@
-============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
-cachedir: .pytest_cache
-rootdir: /home/claude/repo/agente-trading-ia/backend
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\julia\AppData\Local\Programs\Python\Python314\python.exe
+rootdir: C:\Users\julia\Documents\BOT_TRADING\BOT-TRADING-JULIAN\backend
 configfile: pytest.ini
 testpaths: tests
-plugins: platformdirs-4.13.0, anyio-4.16.0
+plugins: anyio-4.15.1
 collecting ... collected 38 items
 
 tests/test_api_y_gateway.py::test_api_rechaza_sin_clave_o_con_clave_incorrecta PASSED [  2%]
@@ -46,9 +45,14 @@ tests/test_riesgo_paper_y_seguridad.py::test_las_ordenes_reales_estan_bloqueadas
 tests/test_riesgo_paper_y_seguridad.py::test_vela_abierta_no_se_usa_como_definitiva PASSED [ 97%]
 tests/test_riesgo_paper_y_seguridad.py::test_injection_en_justificacion_es_solo_texto PASSED [100%]
 
-=============================== warnings summary ===============================
-../../../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\julia\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 38 passed, 1 warning in 0.88s =========================
+======================= 38 passed, 2 warnings in 2.25s ========================

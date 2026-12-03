@@ -1,0 +1,7 @@
+id,ts,run_id,nivel,codigo,mensaje
+1,1796263927.4339974,live,warn,auth_rechazada,Acceso rechazado a /api/estado: API key ausente o incorrecta.
+2,1796263927.449824,live,warn,auth_rechazada,Acceso rechazado a /api/estado: API key ausente o incorrecta.
+3,1796264149.3431554,live,info,iniciar,Agente iniciado.
+4,1796264152.2490792,live,warn,vela_duplicada,La vela 2026-12-02 ya fue procesada; se ignora.
+5,1796264152.482119,live,warn,vela_duplicada,La vela 2026-12-02 ya fue procesada; se ignora.
+6,1796264256.644622,live,info,reinicio,Estado recuperado sin duplicar operaciones; agente en pausa.

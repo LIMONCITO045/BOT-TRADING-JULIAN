@@ -1,0 +1,38 @@
+{
+ "Modelo sin LLM": {
+  "rendimiento_neto": -0.13459365274132096,
+  "max_drawdown": -0.13459365274132098,
+  "operaciones": 10,
+  "win_rate": 0.2,
+  "operaciones_cerradas": 5,
+  "costos_totales": 202.12934865604802,
+  "latencia_media_ms": null,
+  "acciones_rechazadas": 1,
+  "decisiones": 23,
+  "patrimonio_final": 43270.31736293395
+ },
+ "Agente con LLM": {
+  "rendimiento_neto": -0.1818933522103423,
+  "max_drawdown": -0.18370317628775315,
+  "operaciones": 2,
+  "win_rate": 0.0,
+  "operaciones_cerradas": 1,
+  "costos_totales": 40.450377047116376,
+  "latencia_media_ms": 1858.445191307945,
+  "acciones_rechazadas": 22,
+  "decisiones": 23,
+  "patrimonio_final": 40905.332389482886
+ },
+ "Comprar y mantener": {
+  "rendimiento_neto": -0.1818933522103423,
+  "max_drawdown": -0.18370317628775315,
+  "operaciones": 2,
+  "win_rate": 0.0,
+  "operaciones_cerradas": 1,
+  "costos_totales": 40.450377047116376,
+  "latencia_media_ms": null,
+  "acciones_rechazadas": 0,
+  "decisiones": 0,
+  "patrimonio_final": 40905.332389482886
+ }
+}
