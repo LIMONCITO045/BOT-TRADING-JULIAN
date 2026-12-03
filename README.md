@@ -164,3 +164,4 @@ MLP 20→16→16→1, ensamble de 3 semillas, entrenado en Google Colab con Tesl
 
 
 ![alt text](image.png)
+![alt text](image-1.png)
